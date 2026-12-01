@@ -8,6 +8,12 @@ Sales funnel dashboard for NovaTech, a fictional B2B SaaS: stage conversion, win
 
 **Published dashboard:** coming soon on Tableau Public.
 
+## Preview
+
+![Dashboard preview: KPIs, funnel, win rate by rep and by product, forecast](docs/previa.png)
+
+<sub>HTML prototype built by `python previa.py` from the same CSVs, with the layout planned for Tableau. [Open the preview](docs/previa.html).</sub>
+
 ## Problem
 
 The sales manager needs one screen showing where the funnel loses deals, who sells best and how much will come in over the next months. The answers exist in SQL ([project 09](https://github.com/amaral-code/sql-revops-analytics)), but a query is not a meeting tool.

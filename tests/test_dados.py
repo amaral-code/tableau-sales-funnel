@@ -93,3 +93,13 @@ def test_recomendacao_de_treino_de_vendedores(oportunidades):
     valor = sum((media * v["fechadas"] - v["ganhas"]) * v["valor"] / v["ganhas"] for v in abaixo)
     assert round(vendas) == 62
     assert round(valor) == 1359801
+
+
+def test_previa_mostra_os_numeros_do_guia():
+    import sys
+    sys.path.insert(0, str(DADOS.parent))
+    from previa import montar
+    html = montar()
+    for esperado in ("38,8%", "R$ 22.782", "49,8 dias", "R$ 1.292.285", "Proposta → Negociação", "74,0%"):
+        assert esperado in html, esperado
+    assert html.count("<svg") == 6

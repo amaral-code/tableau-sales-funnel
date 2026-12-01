@@ -8,6 +8,12 @@ Dashboard do funil de vendas da NovaTech, uma SaaS B2B fictícia: conversão por
 
 **Dashboard publicado:** em breve no Tableau Public.
 
+## Prévia
+
+![Prévia do dashboard: indicadores, funil, win rate por vendedor e por produto, previsão](docs/previa.png)
+
+<sub>Protótipo em HTML gerado por `python previa.py` a partir dos mesmos CSVs, com a disposição planejada para o Tableau. [Abrir a prévia](docs/previa.html).</sub>
+
 ## Problema
 
 O gerente comercial precisa ver em uma tela onde o funil perde negócios, quem vende melhor e quanto vai entrar nos próximos meses. As respostas existem em SQL ([projeto 09](https://github.com/amaral-code/sql-revops-analytics)), mas consulta não é ferramenta de reunião.
