@@ -5,6 +5,7 @@ SELECT
     o.tipo,
     o.etapa_atual,
     o.criada_em,
+    extract(year FROM o.criada_em)::int AS ano,
     o.fechada_em,
     o.valor_anual,
     o.motivo_da_perda,
