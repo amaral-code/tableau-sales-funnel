@@ -1,0 +1,65 @@
+[Português](README.md)
+
+# Sales Funnel in Tableau
+
+Sales funnel dashboard for NovaTech, a fictional B2B SaaS: stage conversion, win rate by rep and by product, sales cycle, average deal size and revenue forecast, with three business recommendations computed from the data. Labels and data are in Brazilian Portuguese.
+
+**Published dashboard:** coming soon on Tableau Public.
+
+## Problem
+
+The sales manager needs one screen showing where the funnel loses deals, who sells best and how much will come in over the next months. The answers exist in SQL ([project 09](https://github.com/amaral-code/sql-revops-analytics)), but a query is not a meeting tool.
+
+## Solution
+
+```
+generator (project 01) → Supabase + views (project 09) → exportar.py → dados/*.csv → Tableau Public
+```
+
+Tableau Public cannot connect to a database, only to files. So:
+
+1. Project 09 views already deliver one row per opportunity, with one column per stage reached.
+2. Five queries in [`exportacoes/`](exportacoes) shape the data for each chart. The funnel, for example, is exported in long format with `CROSS JOIN LATERAL`: one row per opportunity per stage.
+3. [`exportar.py`](exportar.py) runs the queries with `COPY` and writes the CSVs to [`dados/`](dados), which are versioned: whoever opens the dashboard has exactly the data it was built with.
+4. The [build guide](docs/guia-tableau.md) (Portuguese) lists the 9 calculated fields, the 8 sheets and the value each chart should show.
+
+## Results (seed 42)
+
+| Metric | Value |
+| --- | --- |
+| Opportunities | 1,894, of which 699 won (36.9% of the funnel) |
+| Win rate (won ÷ closed) | 38.8% |
+| Average annual deal | R$ 22,782 |
+| Average sales cycle | 49.8 days |
+| Open pipeline | R$ 2,293,920, or R$ 1,292,285 weighted by win probability |
+| Win rate by rep | from 22.5% to 51.3% |
+| Win rate by product | from 34.2% (NovaCRM Starter) to 43.6% (Premium Support) |
+
+## 3 recommendations
+
+Computed in [`analises/recomendacoes.sql`](analises/recomendacoes.sql), using only rates that already happened in the data.
+
+1. **Fix the Proposal to Negotiation bottleneck.** It is the worst stage transition: 74.0% move on, against 79.9% in the best one. Matching them would bring **56 more deals, about R$ 1.28 million in annual value**. Action: review the proposal template and call within 48 hours of sending it.
+2. **Coach the reps below average.** Together they win 32.1% of what they close, against 38.8% for the team. Reaching the average would bring **62 more deals, about R$ 1.36 million**. Action: pair them with the top three (above 45%) and review lost deals weekly.
+3. **Fill the pipeline before next quarter.** Coverage is 1.62x quarterly won value, below the 3x rule of thumb. The gap is **R$ 1.96 million in open opportunities**. Action: focus marketing on referrals, the channel with the lowest cost per customer (R$ 351, query 22 in project 09).
+
+## How to reproduce
+
+```bash
+pip install -r requirements.txt
+copy .env.example .env          # same connection as project 09
+python exportar.py              # 5 CSVs in dados/
+pytest                          # checks the CSVs
+```
+
+Then follow the [build guide](docs/guia-tableau.md) in Tableau Public.
+
+## Limitations
+
+- The data is synthetic (project 01). The recommendations show the reasoning; the values are not from a real company.
+- Estimates assume the improved rate applies to the same opportunity volume, with no knock-on effects.
+- Loss reasons are drawn at random by the generator, regardless of stage, so they were left out of the dashboard.
+
+## Stack
+
+Tableau Public, SQL (PostgreSQL / Supabase), Python, psycopg, pytest.
