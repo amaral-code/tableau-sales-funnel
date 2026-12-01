@@ -1,2 +1,4 @@
-# só para exportar.py; o dashboard em si é feito no Tableau Public
+# exportar.py
 psycopg[binary]==3.3.9
+# testes
+pytest==9.2.0
