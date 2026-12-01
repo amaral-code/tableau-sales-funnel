@@ -1,0 +1,95 @@
+opportunity_id,etapa_atual,vendedor,canal,porte,previsao_de_fechamento,mes_previsto,valor_anual,chance_de_ganhar,valor_ponderado
+OPP-001824,Proposta,Ana Julia Jesus,evento,51-200,2026-12-05,2026-12-01,15480.00,0.6126,9483.37
+OPP-001909,Descoberta,Liz Fonseca,linkedin_ads,11-50,2026-12-05,2026-12-01,20268.00,0.4841,9811.17
+OPP-001939,Qualificação,Pietra Rezende,indicacao,11-50,2026-12-05,2026-12-01,13980.00,0.3883,5428.90
+OPP-001844,Proposta,Arthur Miguel Gonçalves,linkedin_ads,51-200,2026-12-06,2026-12-01,31656.00,0.6126,19393.11
+OPP-001877,Descoberta,Pietra Rezende,evento,11-50,2026-12-07,2026-12-01,5586.00,0.4841,2704.03
+OPP-001943,Qualificação,João Pimenta,indicacao,11-50,2026-12-07,2026-12-01,18276.00,0.3883,7097.18
+OPP-001796,Negociação,Asafe Almeida,organico,11-50,2026-12-08,2026-12-01,15480.00,0.8128,12582.00
+OPP-001867,Negociação,Ana Julia Jesus,google_ads,1-10,2026-12-08,2026-12-01,5586.00,0.8128,4540.25
+OPP-001912,Qualificação,Ana Julia Jesus,webinar,1-10,2026-12-08,2026-12-01,5880.00,0.3883,2283.40
+OPP-001605,Negociação,Anna Liz Campos,google_ads,11-50,2026-12-09,2026-12-01,17280.00,0.8128,14045.02
+OPP-001934,Descoberta,João Pedro da Cruz,linkedin_ads,51-200,2026-12-10,2026-12-01,15480.00,0.4841,7493.43
+OPP-001954,Qualificação,Erick Nunes,linkedin_ads,1-10,2026-12-10,2026-12-01,14706.00,0.3883,5710.83
+OPP-001902,Proposta,José Campos,google_ads,1-10,2026-12-11,2026-12-01,5880.00,0.6126,3602.21
+OPP-001921,Descoberta,Emanuelly da Rocha,google_ads,51-200,2026-12-11,2026-12-01,26160.00,0.4841,12663.32
+OPP-001905,Descoberta,Liz Fonseca,google_ads,201-1000,2026-12-12,2026-12-01,51840.00,0.4841,25094.29
+OPP-001938,Descoberta,Ana Julia Jesus,indicacao,51-200,2026-12-12,2026-12-01,13158.00,0.4841,6369.42
+OPP-001417,Descoberta,Liz Fonseca,linkedin_ads,11-50,2026-12-13,2026-12-01,13320.00,0.4841,6447.84
+OPP-001883,Negociação,Emanuelly da Rocha,indicacao,11-50,2026-12-13,2026-12-01,15480.00,0.8128,12582.00
+OPP-001927,Proposta,Liz Fonseca,evento,201-1000,2026-12-13,2026-12-01,51336.00,0.6126,31449.49
+OPP-001951,Qualificação,Ana Julia Jesus,linkedin_ads,11-50,2026-12-13,2026-12-01,10626.00,0.3883,4126.43
+OPP-001928,Descoberta,Arthur Miguel Gonçalves,google_ads,11-50,2026-12-16,2026-12-01,5292.00,0.4841,2561.71
+OPP-001892,Descoberta,Asafe Almeida,organico,51-200,2026-12-17,2026-12-01,14160.00,0.4841,6854.46
+OPP-001900,Descoberta,Asafe Almeida,organico,11-50,2026-12-17,2026-12-01,42120.00,0.4841,20389.11
+OPP-001924,Descoberta,Asafe Almeida,indicacao,51-200,2026-12-17,2026-12-01,24840.00,0.4841,12024.35
+OPP-001859,Proposta,Lunna Sampaio,indicacao,1-10,2026-12-18,2026-12-01,27594.00,0.6126,16904.65
+OPP-001922,Descoberta,Benicio Sá,webinar,201-1000,2026-12-19,2026-12-01,50730.00,0.4841,24556.97
+OPP-001949,Qualificação,Liz Fonseca,linkedin_ads,51-200,2026-12-20,2026-12-01,14706.00,0.3883,5710.83
+OPP-001926,Proposta,José Campos,evento,51-200,2026-12-21,2026-12-01,22572.00,0.6126,13828.07
+OPP-001881,Proposta,Anna Liz Campos,indicacao,11-50,2026-12-22,2026-12-01,13098.00,0.6126,8024.10
+OPP-001941,Qualificação,Liz Fonseca,indicacao,1000+,2026-12-22,2026-12-01,67440.00,0.3883,26189.20
+OPP-001874,Proposta,Liz Fonseca,google_ads,51-200,2026-12-23,2026-12-01,10920.00,0.6126,6689.82
+OPP-001897,Proposta,Anna Liz Campos,google_ads,11-50,2026-12-23,2026-12-01,13572.00,0.6126,8314.49
+OPP-001918,Negociação,Arthur Miguel Gonçalves,email,51-200,2026-12-23,2026-12-01,50400.00,0.8128,40964.65
+OPP-001422,Proposta,João Pimenta,indicacao,51-200,2026-12-24,2026-12-01,9000.00,0.6126,5513.58
+OPP-001894,Proposta,Emanuelly da Rocha,email,1-10,2026-12-26,2026-12-01,5880.00,0.6126,3602.21
+OPP-001891,Proposta,Emanuelly da Rocha,google_ads,11-50,2026-12-27,2026-12-01,16266.00,0.6126,9964.89
+OPP-001895,Proposta,José Campos,google_ads,51-200,2026-12-27,2026-12-01,15480.00,0.6126,9483.37
+OPP-001247,Proposta,José Miguel Pereira,organico,11-50,2026-12-30,2026-12-01,5610.00,0.6126,3436.80
+OPP-001857,Negociação,Arthur Miguel Gonçalves,webinar,51-200,2026-12-30,2026-12-01,33372.00,0.8128,27124.45
+OPP-001947,Qualificação,Helena da Mota,email,201-1000,2026-12-30,2026-12-01,15480.00,0.3883,6011.40
+OPP-001451,Negociação,Helena da Mota,organico,11-50,2026-12-31,2026-12-01,18960.00,0.8128,15410.51
+OPP-001914,Proposta,Helena da Mota,linkedin_ads,51-200,2026-12-31,2026-12-01,24306.00,0.6126,14890.35
+OPP-001956,Qualificação,José Campos,linkedin_ads,51-200,2026-12-31,2026-12-01,4998.00,0.3883,1940.89
+OPP-000728,Descoberta,Pietra Rezende,google_ads,11-50,2027-01-01,2027-01-01,10146.00,0.4841,4911.39
+OPP-001348,Proposta,Lunna Sampaio,indicacao,51-200,2027-01-01,2027-01-01,10680.00,0.6126,6542.79
+OPP-001227,Negociação,Helena da Mota,indicacao,11-50,2027-01-03,2027-01-01,8280.00,0.8128,6729.91
+OPP-001915,Descoberta,João Pedro da Cruz,indicacao,11-50,2027-01-03,2027-01-01,53070.00,0.4841,25689.70
+OPP-001268,Negociação,João Pedro da Cruz,google_ads,11-50,2027-01-04,2027-01-01,4536.00,0.8128,3686.82
+OPP-001903,Proposta,João Pedro da Cruz,linkedin_ads,201-1000,2027-01-06,2027-01-01,46800.00,0.6126,28670.64
+OPP-000669,Proposta,Anna Liz Campos,linkedin_ads,51-200,2027-01-07,2027-01-01,18426.00,0.6126,11288.15
+OPP-001890,Negociação,Helena da Mota,linkedin_ads,1000+,2027-01-07,2027-01-01,65226.00,0.8128,53015.09
+OPP-001904,Negociação,Helena da Mota,google_ads,201-1000,2027-01-07,2027-01-01,21744.00,0.8128,17673.32
+OPP-001888,Proposta,Arthur Miguel Gonçalves,google_ads,51-200,2027-01-08,2027-01-01,26046.00,0.6126,15956.31
+OPP-001907,Proposta,Asafe Almeida,indicacao,11-50,2027-01-08,2027-01-01,33612.00,0.6126,20591.40
+OPP-001931,Qualificação,João Pimenta,webinar,11-50,2027-01-08,2027-01-01,46800.00,0.3883,18174.00
+OPP-001933,Descoberta,João Pedro da Cruz,evento,51-200,2027-01-08,2027-01-01,14706.00,0.4841,7118.76
+OPP-001950,Qualificação,Arthur Miguel Gonçalves,linkedin_ads,51-200,2027-01-08,2027-01-01,29520.00,0.3883,11463.60
+OPP-001955,Qualificação,Helena da Mota,organico,11-50,2027-01-08,2027-01-01,23958.00,0.3883,9303.69
+OPP-001805,Proposta,João Pimenta,google_ads,51-200,2027-01-11,2027-01-01,15480.00,0.6126,9483.37
+OPP-001925,Qualificação,Anna Liz Campos,evento,1-10,2027-01-11,2027-01-01,36360.00,0.3883,14119.80
+OPP-001898,Descoberta,José Miguel Pereira,indicacao,201-1000,2027-01-12,2027-01-01,65346.00,0.4841,31632.17
+OPP-001957,Qualificação,Asafe Almeida,email,201-1000,2027-01-12,2027-01-01,53400.00,0.3883,20737.00
+OPP-001884,Negociação,José Miguel Pereira,linkedin_ads,11-50,2027-01-14,2027-01-01,13098.00,0.8128,10645.93
+OPP-001916,Negociação,Anna Liz Campos,google_ads,201-1000,2027-01-14,2027-01-01,51084.00,0.8128,41520.60
+OPP-001821,Negociação,José Campos,organico,51-200,2027-01-15,2027-01-01,15480.00,0.8128,12582.00
+OPP-001822,Proposta,Helena da Mota,google_ads,51-200,2027-01-15,2027-01-01,12480.00,0.6126,7645.50
+OPP-001873,Negociação,João Pimenta,google_ads,201-1000,2027-01-15,2027-01-01,46800.00,0.8128,38038.60
+OPP-001896,Qualificação,Lunna Sampaio,linkedin_ads,11-50,2027-01-15,2027-01-01,5880.00,0.3883,2283.40
+OPP-001940,Qualificação,Pietra Rezende,linkedin_ads,51-200,2027-01-15,2027-01-01,15480.00,0.3883,6011.40
+OPP-001946,Qualificação,João Pedro da Cruz,webinar,1000+,2027-01-15,2027-01-01,67188.00,0.3883,26091.34
+OPP-001952,Descoberta,José Miguel Pereira,evento,11-50,2027-01-15,2027-01-01,37638.00,0.4841,18219.50
+OPP-001860,Proposta,Liz Fonseca,webinar,51-200,2027-01-16,2027-01-01,67440.00,0.6126,41315.13
+OPP-001879,Proposta,Benicio Sá,evento,201-1000,2027-01-16,2027-01-01,53070.00,0.6126,32511.77
+OPP-001908,Qualificação,João Pedro da Cruz,indicacao,11-50,2027-01-16,2027-01-01,15480.00,0.3883,6011.40
+OPP-001910,Negociação,Ana Julia Jesus,indicacao,51-200,2027-01-16,2027-01-01,58110.00,0.8128,47231.27
+OPP-001629,Qualificação,Ana Julia Jesus,webinar,201-1000,2027-01-17,2027-01-01,5040.00,0.3883,1957.20
+OPP-001920,Descoberta,João Pimenta,webinar,11-50,2027-01-17,2027-01-01,10416.00,0.4841,5042.09
+OPP-001953,Qualificação,Liz Fonseca,indicacao,51-200,2027-01-18,2027-01-01,13932.00,0.3883,5410.26
+OPP-001880,Descoberta,Ana Julia Jesus,email,51-200,2027-01-20,2027-01-01,14706.00,0.4841,7118.76
+OPP-001893,Descoberta,Helena da Mota,organico,201-1000,2027-01-20,2027-01-01,51840.00,0.4841,25094.29
+OPP-001906,Proposta,Asafe Almeida,google_ads,201-1000,2027-01-20,2027-01-01,52740.00,0.6126,32309.61
+OPP-001942,Descoberta,João Pimenta,indicacao,51-200,2027-01-20,2027-01-01,20268.00,0.4841,9811.17
+OPP-001937,Descoberta,Erick Nunes,organico,11-50,2027-01-21,2027-01-01,15480.00,0.4841,7493.43
+OPP-001958,Qualificação,Asafe Almeida,google_ads,51-200,2027-01-21,2027-01-01,13932.00,0.3883,5410.26
+OPP-001887,Proposta,Emanuelly da Rocha,evento,11-50,2027-01-22,2027-01-01,22932.00,0.6126,14048.61
+OPP-001945,Qualificação,José Miguel Pereira,linkedin_ads,201-1000,2027-01-22,2027-01-01,19764.00,0.3883,7675.02
+OPP-001839,Negociação,Pietra Rezende,email,51-200,2027-01-23,2027-01-01,22986.00,0.8128,18682.81
+OPP-001154,Proposta,Asafe Almeida,organico,11-50,2027-01-25,2027-01-01,8280.00,0.6126,5072.50
+OPP-001878,Descoberta,Lunna Sampaio,linkedin_ads,201-1000,2027-01-25,2027-01-01,22080.00,0.4841,10688.31
+OPP-001948,Qualificação,Liz Fonseca,indicacao,11-50,2027-01-25,2027-01-01,20520.00,0.3883,7968.60
+OPP-001929,Descoberta,Benicio Sá,google_ads,1-10,2027-01-26,2027-01-01,5292.00,0.4841,2561.71
+OPP-001932,Descoberta,Helena da Mota,indicacao,11-50,2027-01-26,2027-01-01,13866.00,0.4841,6712.14
+OPP-001936,Descoberta,Pietra Rezende,indicacao,51-200,2027-01-27,2027-01-01,27522.00,0.4841,13322.63
+OPP-001923,Qualificação,José Miguel Pereira,linkedin_ads,201-1000,2027-01-28,2027-01-01,14706.00,0.3883,5710.83
