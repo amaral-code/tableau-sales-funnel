@@ -1,5 +1,7 @@
 [Português](README.md)
 
+[![CI](https://github.com/amaral-code/tableau-sales-funnel/actions/workflows/ci.yml/badge.svg)](https://github.com/amaral-code/tableau-sales-funnel/actions/workflows/ci.yml)
+
 # Sales Funnel in Tableau
 
 Sales funnel dashboard for NovaTech, a fictional B2B SaaS: stage conversion, win rate by rep and by product, sales cycle, average deal size and revenue forecast, with three business recommendations computed from the data. Labels and data are in Brazilian Portuguese.

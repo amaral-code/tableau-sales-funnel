@@ -1,5 +1,7 @@
 [English](README.en.md)
 
+[![CI](https://github.com/amaral-code/tableau-sales-funnel/actions/workflows/ci.yml/badge.svg)](https://github.com/amaral-code/tableau-sales-funnel/actions/workflows/ci.yml)
+
 # Funil de Vendas no Tableau
 
 Dashboard do funil de vendas da NovaTech, uma SaaS B2B fictícia: conversão por etapa, win rate por vendedor e por produto, ciclo, ticket médio e previsão de receita, com três recomendações de negócio calculadas nos dados.
