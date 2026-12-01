@@ -6,13 +6,9 @@
 
 Sales funnel dashboard for NovaTech, a fictional B2B SaaS: stage conversion, win rate by rep and by product, sales cycle, average deal size and revenue forecast, with three business recommendations computed from the data. Labels and data are in Brazilian Portuguese.
 
-**Published dashboard:** coming soon on Tableau Public.
+**Published dashboard:** [NovaTech · Sales funnel on Tableau Public](https://public.tableau.com/app/profile/miguel.amaral4501/viz/NovaTechFunildevendas/Paineldevendas)
 
-## Preview
-
-![Dashboard preview: KPIs, funnel, win rate by rep and by product, forecast](docs/previa.png)
-
-<sub>HTML prototype built by `python previa.py` from the same CSVs, with the layout planned for Tableau. [Open the preview](docs/previa.html).</sub>
+[![Tableau Public dashboard: KPIs, funnel, win rate by rep and by product, revenue forecast](docs/dashboard.png)](https://public.tableau.com/app/profile/miguel.amaral4501/viz/NovaTechFunildevendas/Paineldevendas)
 
 ## Problem
 
@@ -29,7 +25,8 @@ Tableau Public cannot connect to a database, only to files. So:
 1. Project 09 views already deliver one row per opportunity, with one column per stage reached.
 2. Five queries in [`exportacoes/`](exportacoes) shape the data for each chart. The funnel, for example, is exported in long format with `CROSS JOIN LATERAL`: one row per opportunity per stage.
 3. [`exportar.py`](exportar.py) runs the queries with `COPY` and writes the CSVs to [`dados/`](dados), which are versioned: whoever opens the dashboard has exactly the data it was built with.
-4. The [build guide](docs/guia-tableau.md) (Portuguese) lists the 9 calculated fields, the 8 sheets and the value each chart should show.
+4. In Tableau, a single data source: `oportunidades` related to `funil`, `itens` and `pipeline_aberto` by opportunity, with 4 calculated fields and 5 sheets. The [build guide](docs/guia-tableau.md) (Portuguese) records every step and the value each chart should show.
+5. Before Tableau, the layout was validated in an [HTML prototype](docs/previa.html) built by `python previa.py`, with the same numbers ([image](docs/previa.png)).
 
 ## Results (seed 42)
 
@@ -42,6 +39,7 @@ Tableau Public cannot connect to a database, only to files. So:
 | Open pipeline | R$ 2,293,920, or R$ 1,292,285 weighted by win probability |
 | Win rate by rep | from 22.5% to 51.3% |
 | Win rate by product | from 34.2% (NovaCRM Starter) to 43.6% (Premium Support) |
+| Plans vs add-ons | the 3 platform plans have the lowest win rates (34.2% to 37.8%); add-ons and services range from 38.7% to 43.6% |
 
 ## 3 recommendations
 

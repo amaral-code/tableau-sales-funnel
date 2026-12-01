@@ -6,13 +6,9 @@
 
 Dashboard do funil de vendas da NovaTech, uma SaaS B2B fictícia: conversão por etapa, win rate por vendedor e por produto, ciclo, ticket médio e previsão de receita, com três recomendações de negócio calculadas nos dados.
 
-**Dashboard publicado:** em breve no Tableau Public.
+**Dashboard publicado:** [NovaTech · Funil de vendas no Tableau Public](https://public.tableau.com/app/profile/miguel.amaral4501/viz/NovaTechFunildevendas/Paineldevendas)
 
-## Prévia
-
-![Prévia do dashboard: indicadores, funil, win rate por vendedor e por produto, previsão](docs/previa.png)
-
-<sub>Protótipo em HTML gerado por `python previa.py` a partir dos mesmos CSVs, com a disposição planejada para o Tableau. [Abrir a prévia](docs/previa.html).</sub>
+[![Dashboard no Tableau Public: indicadores, funil, win rate por vendedor e por produto e previsão de receita](docs/dashboard.png)](https://public.tableau.com/app/profile/miguel.amaral4501/viz/NovaTechFunildevendas/Paineldevendas)
 
 ## Problema
 
@@ -29,7 +25,8 @@ O Tableau Public não conecta em banco de dados, só em arquivo. Por isso:
 1. As views do projeto 09 já entregam uma linha por oportunidade, com uma coluna por etapa alcançada.
 2. Cinco consultas em [`exportacoes/`](exportacoes) preparam os dados no formato que cada gráfico precisa. O funil, por exemplo, sai em formato longo com `CROSS JOIN LATERAL`: uma linha por oportunidade em cada etapa.
 3. [`exportar.py`](exportar.py) roda as consultas com `COPY` e grava os CSVs em [`dados/`](dados), que vão para o git: quem abrir o dashboard tem exatamente os dados com que ele foi feito.
-4. O [guia de montagem](docs/guia-tableau.md) traz os 9 campos calculados, as 8 planilhas e o valor que cada gráfico deve mostrar.
+4. No Tableau, uma fonte só: `oportunidades` relacionada a `funil`, `itens` e `pipeline_aberto` pela oportunidade, com 4 campos calculados e 5 planilhas. O [guia de montagem](docs/guia-tableau.md) registra cada passo e o valor que cada gráfico deve mostrar.
+5. Antes do Tableau, a disposição foi validada num [protótipo em HTML](docs/previa.html) gerado por `python previa.py`, com os mesmos números ([imagem](docs/previa.png)).
 
 ## Resultado (seed 42)
 
@@ -42,6 +39,7 @@ O Tableau Public não conecta em banco de dados, só em arquivo. Por isso:
 | Pipeline aberto | R$ 2.293.920, ou R$ 1.292.285 ponderado pela chance de ganhar |
 | Win rate por vendedor | de 22,5% a 51,3% |
 | Win rate por produto | de 34,2% (NovaCRM Starter) a 43,6% (Suporte Premium) |
+| Planos x complementos | os 3 planos de plataforma têm os menores win rates (34,2% a 37,8%); add-ons e serviço ficam entre 38,7% e 43,6% |
 
 ## 3 recomendações
 
@@ -70,6 +68,7 @@ Depois, siga o [guia de montagem](docs/guia-tableau.md) no Tableau Public.
 | [`dados/`](dados) | os CSVs que o Tableau lê (11.758 linhas) |
 | [`analises/recomendacoes.sql`](analises/recomendacoes.sql) | os números das recomendações |
 | [`docs/guia-tableau.md`](docs/guia-tableau.md) | passo a passo do dashboard |
+| [`previa.py`](previa.py) | protótipo do dashboard em HTML |
 
 ## Limitações
 
