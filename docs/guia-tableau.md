@@ -1,85 +1,66 @@
 # Guia de montagem no Tableau Public
 
-Passo a passo para montar o dashboard a partir dos arquivos de [`dados/`](../dados). Cada gráfico traz o valor esperado com seed 42: se o seu bater, a montagem está certa.
+Como o [dashboard publicado](https://public.tableau.com/app/profile/miguel.amaral4501/viz/NovaTechFunildevendas/Paineldevendas) foi montado, a partir dos arquivos de [`dados/`](../dados). Cada planilha traz o valor esperado com seed 42: se o seu bater, a montagem está certa.
 
-## 1. Preparar
+Feito no Tableau Public pelo navegador (Criar → Visualização), sem instalar nada.
 
-1. Instale o [Tableau Public](https://www.tableau.com/products/public/download) (gratuito) e entre com sua conta.
-2. **Conectar → Arquivo de texto** e abra `dados/oportunidades.csv`.
-3. Adicione as outras fontes, uma de cada vez, por **Dados → Nova fonte de dados → Arquivo de texto**: `funil.csv`, `itens.csv`, `pipeline_aberto.csv` e `vendas_por_mes.csv`. Ficam como fontes separadas, sem relacionamento.
-4. Em cada fonte, confira os tipos: datas (`criada_em`, `fechada_em`, `mes`, `mes_previsto`) como **Data**; `ganhou`, `fechada`, `ano` e `ordem_etapa` como **Número inteiro**. Se o Tableau ler `15480.00` como texto, troque a **Localidade** da fonte para Inglês (Estados Unidos): os CSVs usam ponto como separador decimal.
+## 1. Uma fonte só, com relacionamentos
+
+No site, criar uma fonte de dados nova para cada arquivo **quebra as anteriores** ("Houve um problema ao conectar à fonte de dados"). O que funciona é uma fonte só, com os arquivos relacionados pela oportunidade:
+
+1. Carregue `oportunidades.csv` (Arquivos → Carregar do computador).
+2. No **"+" ao lado de Conexões**, carregue `funil.csv`, `itens.csv` e `pipeline_aberto.csv`.
+3. Arraste cada um para perto do quadro `oportunidades.csv` e, no relacionamento, escolha **Opportunity Id = Opportunity Id** dos dois lados.
+
+```
+                    ┌── funil.csv
+oportunidades.csv ──┼── itens.csv
+                    └── pipeline_aberto.csv
+```
+
+Relacionamento, e não junção: cada tabela mantém o próprio nível de detalhe. O funil continua com uma linha por oportunidade em cada etapa e os itens com uma linha por produto, sem duplicar o valor das oportunidades. `vendas_por_mes.csv` não é necessário no dashboard; ele alimenta só a [prévia em HTML](previa.html).
+
+Os CSVs usam ponto como separador decimal. No site em português eles foram lidos certo; se `valor_anual` aparecer como texto, troque a localidade da fonte para Inglês (Estados Unidos).
 
 ## 2. Campos calculados
 
-Na fonte `oportunidades`:
+Campos com o mesmo nome em mais de uma tabela ganham o nome da tabela entre parênteses, como `Ganhou (Itens.Csv)`. Os de `oportunidades` ficam sem parênteses.
 
-| Nome | Fórmula |
-| --- | --- |
-| Win rate | `SUM([ganhou]) / SUM([fechada])` |
-| Ticket médio | `AVG(IF [ganhou] = 1 THEN [valor_anual] END)` |
-| Ciclo médio (dias) | `AVG(IF [ganhou] = 1 THEN [ciclo_dias] END)` |
-| Valor ganho | `SUM(IF [ganhou] = 1 THEN [valor_anual] END)` |
+| Nome | Fórmula | Formato |
+| --- | --- | --- |
+| Win rate | `SUM([Ganhou]) / SUM([Fechada])` | Porcentagem, 1 casa |
+| Ticket médio | `AVG(IF [Ganhou] = 1 THEN [Valor Anual] END)` | Moeda, 0 casas, prefixo `R$ ` |
+| Ciclo médio | `AVG(IF [Ganhou] = 1 THEN [Ciclo Dias] END)` | Número, 1 casa, sufixo ` dias` |
+| Win rate do produto | `COUNTD(IF [Ganhou (Itens.Csv)] = 1 THEN [Opportunity Id (Itens.Csv)] END) / COUNTD(IF [Fechada (Itens.Csv)] = 1 THEN [Opportunity Id (Itens.Csv)] END)` | Porcentagem, 1 casa |
 
-Na fonte `funil`:
-
-| Nome | Fórmula |
-| --- | --- |
-| Oportunidades | `COUNTD([opportunity_id])` |
-| % da primeira etapa | `[Oportunidades] / WINDOW_MAX([Oportunidades])` |
-| % da etapa anterior | `[Oportunidades] / LOOKUP([Oportunidades], -1)` |
-
-Na fonte `itens`:
-
-| Nome | Fórmula |
-| --- | --- |
-| Win rate do produto | `COUNTD(IF [ganhou] = 1 THEN [opportunity_id] END) / COUNTD(IF [fechada] = 1 THEN [opportunity_id] END)` |
-
-Uma oportunidade com três produtos aparece três vezes em `itens`, por isso a contagem é sempre `COUNTD` do id, nunca de linhas.
-
-Na fonte `pipeline_aberto`:
-
-| Nome | Fórmula |
-| --- | --- |
-| Pipeline ponderado | `SUM([valor_ponderado])` |
-
-Formate os percentuais como **Porcentagem, 1 casa** e os valores como **Moeda (personalizada), R$, sem casas**.
+O formato fica em **botão direito no campo → Propriedades padrão → Formato de número**, e vale em todas as planilhas. No win rate do produto, `COUNTD` conta cada oportunidade uma vez: sem ele, uma venda com três produtos contaria três vezes.
 
 ## 3. Planilhas
 
-| Planilha | Fonte | Como montar | Valor esperado (seed 42) |
-| --- | --- | --- | --- |
-| Indicadores | oportunidades | um texto grande por campo: Win rate, Ticket médio, Ciclo médio | 38,8% · R$ 22.782 · 49,8 dias |
-| Funil | funil | `etapa` em Linhas, ordenada por `ordem_etapa` crescente; `Oportunidades` em Colunas; rótulo com `% da primeira etapa`; Marcas: Barra, centralizada | 1.894 → 1.514 → 1.185 → 877 → 699 (36,9% chegam ao fim) |
-| Passagem entre etapas | funil | igual ao Funil, mas com `% da etapa anterior` em Colunas; destaque a menor barra | Proposta → Negociação é a menor: 74,0% |
-| Win rate por vendedor | oportunidades | `vendedor` em Linhas, `Win rate` em Colunas, ordem decrescente; linha de referência na média | de 22,5% a 51,3%; média 38,8% |
-| Win rate por produto | itens | `produto` em Linhas, `Win rate do produto` em Colunas, cor por `categoria` | Suporte Premium 43,6% no topo; NovaCRM Starter 34,2% embaixo |
-| Ticket e ciclo no tempo | vendas_por_mes | `mes` (trimestre contínuo) em Colunas; `ticket_medio` e `ciclo_medio_dias` em gráficos separados (eixos diferentes não dividem o mesmo gráfico) | o ciclo oscila em torno da média geral de 49,8 dias |
-| Previsão de receita | pipeline_aberto | `mes_previsto` (mês contínuo) em Colunas; `Pipeline ponderado` em Linhas, barras; cor por `etapa_atual` | R$ 1.292.285 ponderados de R$ 2.293.920 abertos |
-| Vendas e previsão | vendas_por_mes | `mes` em Colunas, SUM(`valor_anual`) em Linhas, linha; **Análise → Previsão → Mostrar previsão**, 3 meses | linha subindo, com a faixa de previsão no fim |
+| Planilha | Como montar | Valor esperado (seed 42) |
+| --- | --- | --- |
+| **Funil** | `Etapa` em Linhas; `funil.csv (Contagem)` em Colunas; Classificar `Etapa` por campo `Ordem Etapa`, mínimo, crescente; rótulos ligados; eixo renomeado para "Oportunidades" | 1.894 → 1.514 → 1.185 → 877 → 699 |
+| **Indicadores** | dois cliques em Win rate, Ticket médio e Ciclo médio (o Tableau monta Nomes e Valores de medida); `Nomes de medida` em Colunas; marca Texto, fonte 24 em negrito; Ajustar em Largura inteira | 49,8 dias · R$ 22.782 · 38,8% |
+| **Vendedores** | `Vendedor` em Linhas; `Win rate` em Colunas; classificação decrescente; rótulos; Analytics → Linha de referência na Tabela, cálculo **Total** | de 51,3% (Helena da Mota) a 22,5% (Pietra Rezende); linha em 38,8% |
+| **Produtos** | `Produto` em Linhas; `Win rate do produto` em Colunas; decrescente; rótulos; `Categoria` em Cor | de 43,6% (Suporte Premium) a 34,2% (NovaCRM Starter) |
+| **Previsão** | `Mes Previsto` como Mês com ano, **discreto**, em Colunas; `Valor Ponderado` em Linhas; marca Barra; `Etapa Atual (Pipeline...)` em Cor; rótulos | dez 2026 R$ 493.299 e jan 2027 R$ 798.986 (total R$ 1.292.285) |
 
-## 4. Dashboard
+Dois cuidados que mudam o número:
 
-Tamanho **Automático** ou 1200 × 900. Uma sugestão de disposição:
+- **Linha de referência com cálculo Total, e não Média.** A média simples dos 15 vendedores dá 38,6%; o total recalcula o win rate do time, 38,8%.
+- **Mês com ano e discreto.** O "Mês" da lista de cima junta dezembro de todos os anos e põe janeiro antes de dezembro; o da lista de baixo mantém o ano.
+
+## 4. Painel
+
+Painel novo, tamanho **Automático**, título "NovaTech · Funil de vendas". Disposição usada:
 
 ```
-+-------------------------------------------------------------+
-| NovaTech · Funil de vendas              [ano] [canal] [porte] |
-+---------------+---------------+---------------+--------------+
-|   Win rate    | Ticket médio  |  Ciclo médio  |  Pipeline    |
-+---------------+---------------+---------------+--------------+
-| Funil                         | Win rate por vendedor         |
-|                               |                               |
-+-------------------------------+-------------------------------+
-| Passagem entre etapas         | Win rate por produto          |
-+-------------------------------+-------------------------------+
-| Previsão de receita (pipeline ponderado por mês)              |
-+---------------------------------------------------------------+
+┌─ Funil ─────┬─ Vendedores ─┬─ Indicadores ──────┬─ legendas ─┐
+├─ Produtos ──┘              ├─ Previsão ─────────┤            │
 ```
 
-**Filtros:** arraste `ano`, `canal` e `porte` para o dashboard e, em cada um, escolha **Aplicar a planilhas → Todas que usam fontes relacionadas**. Os nomes das colunas são iguais em todas as fontes de propósito: é isso que deixa um filtro valer para todos os gráficos.
-
-**Cores:** uma cor só para as barras (um azul), e uma segunda cor apenas para destacar o gargalo do funil. Percentual sempre com rótulo escrito, para não depender só da cor.
+Para mover uma planilha no painel, clique nela e arraste pela alça cinza do topo; a sombra mostra onde ela cai. Antes de publicar, clique num espaço vazio para tirar qualquer marca selecionada: a seleção vai junto para a versão publicada.
 
 ## 5. Publicar
 
-**Arquivo → Salvar no Tableau Public.** Copie o link e coloque no README, na linha "Dashboard publicado". Tire um print do dashboard inteiro, salve como `docs/dashboard.png` e ele aparece no README.
+**Publicar como**, com "Mostrar planilhas como guias" marcado. Depois disso, **Publicar** só atualiza a mesma pasta. No site, só o que é publicado fica salvo.
