@@ -1,6 +1,6 @@
 [English](README.en.md)
 
-[![CI](https://github.com/amaral-code/tableau-sales-funnel/actions/workflows/ci.yml/badge.svg)](https://github.com/amaral-code/tableau-sales-funnel/actions/workflows/ci.yml)
+[![CI](https://github.com/amaral-code/tableau-sales-funnel/actions/workflows/ci.yml/badge.svg)](https://github.com/amaral-code/tableau-sales-funnel/actions/workflows/ci.yml) [![Release](https://github.com/amaral-code/tableau-sales-funnel/actions/workflows/release.yml/badge.svg)](https://github.com/amaral-code/tableau-sales-funnel/actions/workflows/release.yml) [![Versão](https://img.shields.io/github/v/release/amaral-code/tableau-sales-funnel)](https://github.com/amaral-code/tableau-sales-funnel/releases)
 
 # Funil de Vendas no Tableau
 
@@ -59,6 +59,16 @@ pytest                          # confere os CSVs
 ```
 
 Depois, siga o [guia de montagem](docs/guia-tableau.md) no Tableau Public.
+
+## CI/CD
+
+| Workflow | Quando | O que faz |
+| --- | --- | --- |
+| CI (`ci.yml`) | push e pull request | lint com ruff; testes dos CSVs exportados |
+| Release (`release.yml`) | tag `v*` | roda os testes de novo, gera os 5 CSVs do painel e publica a release sozinho |
+| Dependabot | todo mês | pull request para atualizar actions e dependências; o CI decide se entra |
+
+Nova versão: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
 ## Arquivos
 
