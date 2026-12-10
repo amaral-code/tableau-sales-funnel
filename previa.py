@@ -56,6 +56,10 @@ def indicadores():
 
     produto_f, produto_g = defaultdict(set), defaultdict(set)
     for item in ler("itens"):
+        # só negócio novo: a expansão ganha bem mais e só vende complementos, e misturar os dois
+        # fazia os planos parecerem vender pior
+        if item["tipo"] != "novo_negocio":
+            continue
         if item["fechada"] == "1":
             produto_f[item["produto"]].add(item["opportunity_id"])
         if item["ganhou"] == "1":
@@ -165,7 +169,7 @@ def montar() -> str:
                barras([(v, t, pct(t)) for v, t in k["vendedores"]], rotulo=170, referencia=k["win_rate"])),
         cartao("Passagem entre etapas", "Fração que segue para a etapa seguinte; em laranja, o gargalo.",
                barras(passagens, rotulo=230, destaque=pior)),
-        cartao("Win rate por produto", "Oportunidades fechadas que continham o produto.",
+        cartao("Win rate por produto, negócio novo", "Fechadas que continham o produto, sem expansão: com ela, o tipo de negócio pesa mais que o produto.",
                barras([(p, t, pct(t)) for p, t in k["produtos"]], rotulo=170)),
         cartao("Previsão de receita", "Pipeline aberto ponderado pela chance de ganhar, por mês previsto de fechamento.",
                colunas(k["previsao"], lambda m: f"{MESES[int(m[5:7]) - 1]} {m[:4]}")),

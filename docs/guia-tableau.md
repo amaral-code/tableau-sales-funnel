@@ -42,11 +42,12 @@ O formato fica em **botão direito no campo → Propriedades padrão → Formato
 | **Funil** | `Etapa` em Linhas; `funil.csv (Contagem)` em Colunas; Classificar `Etapa` por campo `Ordem Etapa`, mínimo, crescente; rótulos ligados; eixo renomeado para "Oportunidades" | 1.894 → 1.514 → 1.185 → 877 → 699 |
 | **Indicadores** | dois cliques em Win rate, Ticket médio e Ciclo médio (o Tableau monta Nomes e Valores de medida); `Nomes de medida` em Colunas; marca Texto, fonte 24 em negrito; Ajustar em Largura inteira | 49,8 dias · R$ 22.782 · 38,8% |
 | **Vendedores** | `Vendedor` em Linhas; `Win rate` em Colunas; classificação decrescente; rótulos; Analytics → Linha de referência na Tabela, cálculo **Total** | de 51,3% (Helena da Mota) a 22,5% (Pietra Rezende); linha em 38,8% |
-| **Produtos** | `Produto` em Linhas; `Win rate do produto` em Colunas; decrescente; rótulos; `Categoria` em Cor | de 43,6% (Suporte Premium) a 34,2% (NovaCRM Starter) |
+| **Produtos** | `Produto` em Linhas; `Win rate do produto` em Colunas; decrescente; rótulos; `Categoria` em Cor; `Tipo (Itens.Csv)` em Filtros, só `novo_negocio` | de 40,8% (Assistente IA) a 34,2% (NovaCRM Starter) |
 | **Previsão** | `Mes Previsto` como Mês com ano, **discreto**, em Colunas; `Valor Ponderado` em Linhas; marca Barra; `Etapa Atual (Pipeline...)` em Cor; rótulos | dez 2026 R$ 493.299 e jan 2027 R$ 798.986 (total R$ 1.292.285) |
 
 Dois cuidados que mudam o número:
 
+- **Produtos só em negócio novo.** Sem o filtro, os complementos parecem vender 5,2 pontos a mais que os planos. É a expansão: ganha 59,8% (contra 35,8% do negócio novo) e só vende complemento. No mesmo tipo de negócio, a diferença cai para 1,9 ponto, dentro do ruído.
 - **Linha de referência com cálculo Total, e não Média.** A média simples dos 15 vendedores dá 38,6%; o total recalcula o win rate do time, 38,8%.
 - **Mês com ano e discreto.** O "Mês" da lista de cima junta dezembro de todos os anos e põe janeiro antes de dezembro; o da lista de baixo mantém o ano.
 
