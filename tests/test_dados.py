@@ -103,3 +103,41 @@ def test_previa_mostra_os_numeros_do_guia():
     for esperado in ("38,8%", "R$ 22.782", "49,8 dias", "R$ 1.292.285", "Proposta → Negociação", "74,0%"):
         assert esperado in html, esperado
     assert html.count("<svg") == 6
+
+
+def _win_rate(itens, filtro):
+    fechadas, ganhas = defaultdict(set), defaultdict(set)
+    for item in itens:
+        if item["fechada"] == "1" and filtro(item):
+            fechadas[item["categoria"] == "plataforma"].add(item["opportunity_id"])
+            if item["ganhou"] == "1":
+                ganhas[item["categoria"] == "plataforma"].add(item["opportunity_id"])
+    return {plano: len(ganhas[plano]) / len(fechadas[plano]) for plano in fechadas}
+
+
+def test_produto_nao_muda_o_win_rate_quando_o_tipo_e_o_mesmo():
+    # no total, complementos parecem vender mais que planos; é a expansão, que ganha mais e só vende complemento
+    itens = ler("itens")
+    total = _win_rate(itens, lambda i: True)
+    novo = _win_rate(itens, lambda i: i["tipo"] == "novo_negocio")
+    assert total[False] - total[True] > 0.04
+    assert abs(novo[False] - novo[True]) < 0.03
+
+
+def test_recomendacao_dos_vendedores_desconta_a_sorte():
+    # o mesmo cálculo de analises/recomendacoes.sql, bloco 2, sobre o CSV do painel
+    ops = [o for o in ler("oportunidades") if o["fechada"] == "1"]
+    fech, gan = defaultdict(int), defaultdict(int)
+    for o in ops:
+        fech[o["vendedor"]] += 1
+        gan[o["vendedor"]] += int(o["ganhou"])
+    p = sum(gan.values()) / sum(fech.values())
+    taxa = {v: gan[v] / fech[v] for v in fech}
+    media_taxa = sum(taxa.values()) / len(taxa)
+    var = sum((t - media_taxa) ** 2 for t in taxa.values()) / (len(taxa) - 1)
+    entre = max(var - sum(p * (1 - p) / n for n in fech.values()) / len(fech), 0)
+    abaixo = [v for v in fech if taxa[v] < p]
+    ingenuo = sum(p * fech[v] - gan[v] for v in abaixo)
+    encolhido = sum((p - (p + (taxa[v] - p) * entre / (entre + p * (1 - p) / fech[v]))) * fech[v] for v in abaixo)
+    # 62 com a taxa crua; 44 encolhida, perto dos 36 que o gerador diz ser verdade
+    assert round(ingenuo) == 62 and round(encolhido) == 44

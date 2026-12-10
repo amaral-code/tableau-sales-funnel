@@ -33,26 +33,39 @@ UNION ALL
 
 -- 2. Treino de vendedores: quanto valeria levar cada vendedor abaixo da
 --    média do time até a média, com o ticket médio dele.
+--    A taxa de cada vendedor é encolhida para a média (bayesiano empírico): parte de quem fica abaixo
+--    teve azar, e a sorte não se treina. Com a taxa crua, a conta prometia 62 vendas; o gerador, que
+--    sabe a verdade, diz 36. Encolhida, dá 44. Em 11 seeds, o erro mediano cai de +60% para +21%.
 SELECT
     'vendedores abaixo da média do time chegando à média',
     ROUND(100 * SUM(ganhas) FILTER (WHERE abaixo) / SUM(fechadas) FILTER (WHERE abaixo), 1),
     ROUND(100 * MAX(media_time), 1),
-    ROUND(SUM((media_time * fechadas - ganhas)) FILTER (WHERE abaixo)),
-    ROUND(SUM((media_time * fechadas - ganhas) * ticket) FILTER (WHERE abaixo))
+    ROUND(SUM((media_time - encolhida) * fechadas) FILTER (WHERE abaixo)),
+    ROUND(SUM((media_time - encolhida) * fechadas * ticket) FILTER (WHERE abaixo))
 FROM (
     SELECT
-        vendedor,
-        COUNT(*) FILTER (WHERE fechada_em IS NOT NULL)                          AS fechadas,
-        COUNT(*) FILTER (WHERE ganhou)                                          AS ganhas,
-        AVG(valor_anual) FILTER (WHERE ganhou)                                  AS ticket,
-        SUM(COUNT(*) FILTER (WHERE ganhou)) OVER ()
-          / SUM(COUNT(*) FILTER (WHERE fechada_em IS NOT NULL)) OVER ()         AS media_time,
-        1.0 * COUNT(*) FILTER (WHERE ganhou) / COUNT(*) FILTER (WHERE fechada_em IS NOT NULL)
-          < SUM(COUNT(*) FILTER (WHERE ganhou)) OVER ()
-            / SUM(COUNT(*) FILTER (WHERE fechada_em IS NOT NULL)) OVER ()       AS abaixo
-    FROM novatech.vw_oportunidades
-    GROUP BY vendedor
+        *,
+        -- peso do próprio vendedor: variância entre vendedores que não é ruído, sobre ela mais o ruído dele
+        media_time + (taxa - media_time) * entre / (entre + media_time * (1 - media_time) / fechadas) AS encolhida
+    FROM (
+        SELECT
+            *,
+            GREATEST(VAR_SAMP(taxa) OVER () - AVG(media_time * (1 - media_time) / fechadas) OVER (), 0) AS entre
+        FROM (
+            SELECT
+                vendedor,
+                COUNT(*) FILTER (WHERE fechada_em IS NOT NULL)                          AS fechadas,
+                COUNT(*) FILTER (WHERE ganhou)                                          AS ganhas,
+                AVG(valor_anual) FILTER (WHERE ganhou)                                  AS ticket,
+                1.0 * COUNT(*) FILTER (WHERE ganhou) / COUNT(*) FILTER (WHERE fechada_em IS NOT NULL) AS taxa,
+                SUM(COUNT(*) FILTER (WHERE ganhou)) OVER ()
+                  / SUM(COUNT(*) FILTER (WHERE fechada_em IS NOT NULL)) OVER ()         AS media_time
+            FROM novatech.vw_oportunidades
+            GROUP BY vendedor
+        ) AS cru
+    ) AS com_variancia
 ) AS por_vendedor
+CROSS JOIN LATERAL (SELECT taxa < media_time AS abaixo) AS a
 
 UNION ALL
 
